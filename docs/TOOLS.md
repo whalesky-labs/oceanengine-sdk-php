@@ -5,6 +5,8 @@
 
 ## GlobalPlanningTool 全域计划调控工具
 
+`QianChuanAdControlTaskList()` 按官方协议使用 GET，参数放入查询串。
+
 | 方法名称                       | 调用方法                                                            | 支持平台 |
 | ------------------------------ | ------------------------------------------------------------------- | -------- |
 | 创建调控任务                   | GlobalPlanningTool->QianChuanAdControlTaskCreate()                  | 巨量千川 |
@@ -15,6 +17,46 @@
 | 修改调控任务投放时长           | GlobalPlanningTool->QianChuanAdControlTaskDurationUpdate()          | 巨量千川 |
 | 创建直播-一键控量计划          | GlobalPlanningTool->QianChuanAdControlTaskSmartControlCreate()      | 巨量千川 |
 | 修改直播-一键控量计划调控状态 | GlobalPlanningTool->QianChuanAdControlTaskSmartControlStatusUpdate() | 巨量千川 |
+
+## ControlTask 调控任务（巨量营销智擎版）
+
+| 方法名称 | 调用方法 | 支持平台 |
+| -------- | -------- | -------- |
+| 编辑素材起量调控任务 | ControlTask->OcProjectToolsMaterialRaiseUpdate() | 巨量营销智擎版 |
+| [获取项目下剩余可建调控任务数量](https://open.oceanengine.com/labels/7/docs/1872130175108228) | ControlTask->OcProjectStdProjectToolsGet() | 巨量营销智擎版 |
+| [获取任务成本保障状态](https://open.oceanengine.com/labels/7/docs/1872133236794380) | ControlTask->OcProjectToolsCostProtectStatusGet() | 巨量营销智擎版 |
+| [创建定向调控任务](https://open.oceanengine.com/labels/7/docs/1872036641062924) | ControlTask->OcProjectToolsAudienceCreate() | 巨量营销智擎版 |
+| [删除定向调控任务](https://open.oceanengine.com/labels/7/docs/1872036997115008) | ControlTask->OcProjectToolsAudienceDelete() | 巨量营销智擎版 |
+| [获取定向调控任务列表](https://open.oceanengine.com/labels/7/docs/1872037169709132) | ControlTask->OcProjectToolsAudienceList() | 巨量营销智擎版 |
+| [批量启停定向调控任务](https://open.oceanengine.com/labels/7/docs/1872037080814604) | ControlTask->OcProjectToolsAudienceStatusUpdate() | 巨量营销智擎版 |
+| [编辑定向调控任务](https://open.oceanengine.com/labels/7/docs/1872036761269376) | ControlTask->OcProjectToolsAudienceUpdate() | 巨量营销智擎版 |
+| [创建关键词调控任务](https://open.oceanengine.com/labels/7/docs/1872037607466537) | ControlTask->OcProjectToolsKeywordCreate() | 巨量营销智擎版 |
+| [删除关键词调控任务](https://open.oceanengine.com/labels/7/docs/1872037861597259) | ControlTask->OcProjectToolsKeywordDelete() | 巨量营销智擎版 |
+| [获取关键词调控任务列表](https://open.oceanengine.com/labels/7/docs/1872137299017099) | ControlTask->OcProjectToolsKeywordList() | 巨量营销智擎版 |
+| [批量启停关键词调控任务](https://open.oceanengine.com/labels/7/docs/1872138027320329) | ControlTask->OcProjectToolsKeywordStatusUpdate() | 巨量营销智擎版 |
+| [编辑关键词调控任务](https://open.oceanengine.com/labels/7/docs/1872037755000315) | ControlTask->OcProjectToolsKeywordUpdate() | 巨量营销智擎版 |
+| [创建素材起量调控任务](https://open.oceanengine.com/labels/7/docs/1872041259727386) | ControlTask->OcProjectToolsMaterialRaiseCreate() | 巨量营销智擎版 |
+| [删除素材起量调控任务](https://open.oceanengine.com/labels/7/docs/1872038932102156) | ControlTask->OcProjectToolsMaterialRaiseDelete() | 巨量营销智擎版 |
+| [获取素材起量调控任务列表](https://open.oceanengine.com/labels/7/docs/1872033559772938) | ControlTask->OcProjectToolsMaterialRaiseGet() | 巨量营销智擎版 |
+
+接口：`POST https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/update/`，Content-Type 为 `application/json`。
+
+```php
+$result = $client->Tools()->ControlTask->OcProjectToolsMaterialRaiseUpdate()
+    ->setParams([
+        'advertiser_id' => $advertiserId,
+        'schedule_id' => $scheduleId,
+        'raise_info' => [
+            'schedule_name' => '素材起量调控任务',
+        ],
+    ])
+    ->send()
+    ->getJsonBody();
+```
+
+平台要求传入 `advertiser_id`、`schedule_id` 和 `raise_info`；`raise_info` 至少包含一个待修改字段，可传 `material_ids`、`raise_budget`、`adjust_duration`、`schedule_name`。其中 `material_ids` 为全量素材 ID 列表，仅支持在原列表上新增素材。
+
+仅支持 `adjust_material_switch=ON`、`adjust_mode=EXPLORE_VOLUME` 且处于调控中或未生效状态的任务，不支持短剧项目。SDK 通过 `setParams()` 原样透传参数，业务规则由平台校验；具体限制及响应字段参见[官方接口文档](https://open.oceanengine.com/labels/7/docs/1883614245400586)。
 
 ## QueryTool 查询工具
 
@@ -47,6 +89,23 @@
 | 查询白名单能力                 | QueryTool->ToolsGrayGet()                        | 巨量广告                       |
 | 查询建议出价（巨量广告升级版） | QueryTool->ToolsBidsSuggest()                    | 巨量广告                       |
 | 【代理商】查询广告违规信息     | QueryTool->AgentQueryRiskPromotionList()         | 巨量广告                       |
+| [获取操作日志详情](https://open.oceanengine.com/labels/7/docs/1854930515444873) | QueryTool->ToolsLogSearchDetailGet() | 巨量营销 |
+| [查询素材是否可用](https://open.oceanengine.com/labels/7/docs/1880989004154892) | QueryTool->MaterialSubjectCanUseGet() | 巨量营销 |
+| [获取不活跃账户列表](https://open.oceanengine.com/labels/7/docs/1834548530596872) | QueryTool->ToolsInactiveAdvertiserList() | 巨量营销 |
+| [查询非积分处置数据](https://open.oceanengine.com/labels/12/docs/1861973600988617) | QueryTool->SecurityNonScoreDisposalInfoGet() | 巨量千川 |
+| [查询投放账户素材添加限制状态](https://open.oceanengine.com/labels/43/docs/1873286070954012) | QueryTool->ToolsExtremeMaterialLimitGet() | 巨量营销智擎版 |
+
+查询不活跃账户需使用应用级 Token：
+
+```php
+$appClient = new \OceanEngineSDK\OceanEngineClient($appAccessToken);
+$result = $appClient->Tools()->QueryTool->ToolsInactiveAdvertiserList()
+    ->setParams(['app_id' => $appId, 'cursor' => 0])
+    ->send()
+    ->getJsonBody();
+```
+
+此请求自动使用 `App-Access-Token` 请求头；其他业务接口继续使用 `Access-Token`。`RpcRequest` 的授权头名称由可选的 `TokenHeaderInterface` 声明；已有仅实现 `RequestInterface` 的请求仍使用默认授权头。
 
 ## DouYinInfluencerMgmt 抖音达人定向管理
 
@@ -69,6 +128,10 @@
 | 兴趣类目查询               | BehavioralIntMgmt->ToolsInterestActionInterestCategory() | 巨量广告、巨量千川 |
 | 兴趣关键词查询             | BehavioralIntMgmt->ToolsInterestActionInterestKeyword()  | 巨量广告、巨量千川 |
 | 获取行为兴趣推荐关键词     | BehavioralIntMgmt->ToolsInterestActionKeywordSuggest()   | 巨量广告、巨量千川 |
+| [行为类目查询](https://open.oceanengine.com/labels/37/docs/1848487707954248) | BehavioralIntMgmt->LocalActionCategory() | 巨量本地推 |
+| [行为关键词查询](https://open.oceanengine.com/labels/37/docs/1848487896231948) | BehavioralIntMgmt->LocalActionKeyword() | 巨量本地推 |
+| [兴趣类目查询](https://open.oceanengine.com/labels/37/docs/1848488007184460) | BehavioralIntMgmt->LocalInterestCategory() | 巨量本地推 |
+| [兴趣关键词查询](https://open.oceanengine.com/labels/37/docs/1848488533820416) | BehavioralIntMgmt->LocalInterestKeyword() | 巨量本地推 |
 
 ## DynamicCreativeWordPackMgmt 动态创意词包管理
 
@@ -139,6 +202,8 @@
 | ---------------- | ---------------------------------------------------------- | -------- |
 | 获取广告诊断建议 | AdsDiagnosisPro->ToolsPromotionDiagnosisSuggestionGet()    | 巨量广告 |
 | 采纳广告诊断建议 | AdsDiagnosisPro->ToolsPromotionDiagnosisSuggestionAccept() | 巨量广告 |
+| [获取诊断建议](https://open.oceanengine.com/labels/7/docs/1847119758118924) | AdsDiagnosisPro->ToolsDiagnosisSuggestionGet() | 巨量营销 |
+| [获取项目诊断-重复投放建议](https://open.oceanengine.com/labels/7/docs/1872851830768907) | AdsDiagnosisPro->ToolsProjectDiagnosisSuggestionList() | 巨量营销 |
 
 ## InteractiveAds 互动广告管理
 
@@ -174,6 +239,8 @@
 | 创建定向包             | TargetingPackages->AudiencePackageCreate()      | 巨量广告 |
 | 更新定向包             | TargetingPackages->AudiencePackageUpdate()      | 巨量广告 |
 | 删除定向包             | TargetingPackages->AudiencePackageDelete()      | 巨量广告 |
+| [获取定向包](https://open.oceanengine.com/labels/37/docs/1865802661094727) | TargetingPackages->LocalAudiencePackageGet() | 巨量本地推 |
+| [更新定向包](https://open.oceanengine.com/labels/37/docs/1865803054737420) | TargetingPackages->LocalAudiencePackageUpdate() | 巨量本地推 |
 
 ## BoostOneClick 一键起量（巨量广告升级版）
 
@@ -211,6 +278,8 @@
 | 设置应用共享                             | AppManagement->ToolsAppManagementBpShare()               | 巨量广告 |
 | 取消应用共享关系                         | AppManagement->ToolsAppManagementBpShareCancel()         | 巨量广告 |
 | 更新应用共享关系                         | AppManagement->ToolsAppManagementUpdateAuthorization()   | 巨量广告 |
+| [查询鸿蒙应用列表](https://open.oceanengine.com/labels/7/docs/1826461039581386) | AppManagement->ToolsAppManagementHarmonyAppList() | 巨量营销 |
+| [查询游戏玩法列表](https://open.oceanengine.com/labels/7/docs/1849726032553225) | AppManagement->GameplayList() | 巨量营销 |
 
 ### WorkspaceUpgrade 升级版工作台（EBP）
 
@@ -226,6 +295,7 @@
 | 获取游戏预约列表     | WorkspaceUpgrade->ToolsEbpAppGameBookList() | 巨量广告 |
 | 创建安卓应用分包     | WorkspaceUpgrade->ToolsEbpAppExtendCreate() | 巨量广告 |
 | 更新安卓应用分包     | WorkspaceUpgrade->ToolsEbpAppExtendUpdate() | 巨量广告 |
+| [查询IOS应用列表](https://open.oceanengine.com/labels/7/docs/1866322298595340) | AppManagement->WorkspaceUpgrade->IosAppList() | 巨量营销 |
 
 ## AppBasePackageUpdate 应用母包更新
 
@@ -333,6 +403,9 @@
 | 查询素材授权 | WorkspaceUpgrade->ToolsEbpMaterialAuthList() | GET |
 | 删除素材授权 | WorkspaceUpgrade->ToolsEbpMaterialAuthDelete() | POST JSON |
 | 查询视频素材属性 | WorkspaceUpgrade->ToolsEbpVideoAttributesList() | GET |
+| [获取组织维度视频列表（ebp）](https://open.oceanengine.com/labels/7/docs/1871578054932524) | VideoMaterialManagement->WorkspaceUpgrade->ToolsEbpMaterialList() | GET |
+| [升级版工作台查询视频素材标签](https://open.oceanengine.com/labels/7/docs/1881653036258316) | VideoMaterialManagement->WorkspaceUpgrade->ToolsEbpVideoTagsList() | GET |
+| [升级版工作台更新视频标签](https://open.oceanengine.com/labels/7/docs/1881652854313100) | VideoMaterialManagement->WorkspaceUpgrade->ToolsEbpVideoTagsUpdate() | POST |
 
 ## MiniAppSharing 小程序/小游戏共享管理（微信&字节）
 
@@ -350,3 +423,14 @@
 | 创建采纳「拒审素材修复建议」任务      | CreativeRepairTool->RejectMaterialAiRepairAcceptTaskCreate() | 巨量广告 |
 | 获取采纳素材修复建议任务结果          | CreativeRepairTool->RejectMaterialAiRepairAcceptTaskList()   | 巨量广告 |
 | 根据 mid 查询同主体账户下修复建议列表 | CreativeRepairTool->RejectMaterialAiRepairCrossAccountGet()  | 巨量广告 |
+
+## MaterialBoost 素材一键起量
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [开启素材起量](https://open.oceanengine.com/labels/7/docs/1841780308383884) | MaterialBoost->ToolsMaterialRaiseCreate() | POST |
+| [获取素材起量方案列表](https://open.oceanengine.com/labels/7/docs/1843312933108864) | MaterialBoost->ToolsMaterialRaiseGet() | GET |
+| [获取起量中素材列表](https://open.oceanengine.com/labels/7/docs/1843313912696841) | MaterialBoost->ToolsMaterialRaiseMaterialIdsGet() | GET |
+| [关停素材起量任务](https://open.oceanengine.com/labels/7/docs/1843312719969155) | MaterialBoost->ToolsMaterialRaiseStop() | POST |
+| [获取素材起量记录列表](https://open.oceanengine.com/labels/7/docs/1843311260215556) | MaterialBoost->ToolsMaterialRaiseRecordsGet() | GET |
+| [获取素材起量状态](https://open.oceanengine.com/labels/7/docs/1843312582214784) | MaterialBoost->ToolsMaterialRaiseStatusGet() | GET |

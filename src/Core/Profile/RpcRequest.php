@@ -18,7 +18,7 @@ use Core\Helper\RequestCheckUtil;
 use Core\Http\HttpResponse;
 use OceanEngineSDK\OceanEngineClient;
 
-class RpcRequest implements RequestInterface
+class RpcRequest implements RequestInterface, TokenHeaderInterface
 {
     protected ?OceanEngineClient $client = null;
 
@@ -47,6 +47,8 @@ class RpcRequest implements RequestInterface
      */
     protected string $content_type = 'application/json';
 
+    protected ?string $access_token_header = 'Access-Token';
+
     /**
      * 构造通用 RPC 请求对象。
      *
@@ -61,7 +63,6 @@ class RpcRequest implements RequestInterface
      * 设置请求 URL。
      *
      * @param string $url 请求 URL
-     * @return static
      */
     public function setUrl(string $url): static
     {
@@ -71,8 +72,6 @@ class RpcRequest implements RequestInterface
 
     /**
      * 获取请求 URL。
-     *
-     * @return string
      */
     public function getUrl(): string
     {
@@ -81,8 +80,6 @@ class RpcRequest implements RequestInterface
 
     /**
      * 获取 HTTP 请求方法。
-     *
-     * @return string
      */
     public function getMethod(): string
     {
@@ -91,8 +88,6 @@ class RpcRequest implements RequestInterface
 
     /**
      * 获取请求超时时间（秒）。
-     *
-     * @return int
      */
     public function getTimeout(): int
     {
@@ -114,7 +109,6 @@ class RpcRequest implements RequestInterface
      *
      * @param string $key 参数名
      * @param mixed $value 参数值
-     * @return static
      */
     public function addParam(string $key, mixed $value): static
     {
@@ -129,7 +123,6 @@ class RpcRequest implements RequestInterface
      * 批量设置请求参数。
      *
      * @param array<string, mixed> $array
-     * @return static
      * @throws InvalidParamException
      */
     public function setParams(array $array): static
@@ -145,12 +138,18 @@ class RpcRequest implements RequestInterface
 
     /**
      * 获取请求 Content-Type。
-     *
-     * @return string
      */
     public function getContentType(): string
     {
         return $this->content_type;
+    }
+
+    /**
+     * 获取当前接口使用的 Token 请求头名称.
+     */
+    public function getAccessTokenHeader(): ?string
+    {
+        return $this->access_token_header;
     }
 
     /**
@@ -164,7 +163,6 @@ class RpcRequest implements RequestInterface
     /**
      * 校验当前请求参数。
      *
-     * @return void
      * @throws InvalidParamException
      */
     public function check(): void
@@ -192,7 +190,6 @@ class RpcRequest implements RequestInterface
     /**
      * 发送请求并返回 HTTP 响应。
      *
-     * @return HttpResponse
      * @throws OceanEngineException
      */
     public function send(): HttpResponse

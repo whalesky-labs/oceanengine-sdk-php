@@ -25,6 +25,19 @@
 | 广告主添加抖音号                     | AccountRel->QianChuanToolsAwemeAuth()       | 巨量千川 |
 | 店铺新客定向授权                     | AccountRel->QianChuanToolsShopAuth()        | 巨量千川 |
 | 全域授权初始化                       | AccountRel->QianChuanUniPromotionAuthInit() | 巨量千川 |
+| [获取APP Access Token](https://open.oceanengine.com/labels/7/docs/1713655428885516) | AccountRel->Oauth2AppAccessToken() | 巨量营销 |
+
+获取应用级 Token 无需已有的 Access-Token，可通过账户关系模块调用：
+
+```php
+$tokenClient = new \OceanEngineSDK\OceanEngineClient('');
+$appTokenResult = $tokenClient->Account()->AccountRel->Oauth2AppAccessToken()
+    ->setParams(['app_id' => $appId, 'secret' => $appSecret])
+    ->send()
+    ->getJsonBody();
+```
+
+该接口使用官方指定的 `https://open.oceanengine.com/open_api/oauth2/app_access_token/` 地址，不发送 Token 请求头。取得应用级 Token 后，可用于 `Tools()->QueryTool->ToolsInactiveAdvertiserList()`。
 
 ## AdQualification 广告主信息与资质管理
 
@@ -47,6 +60,10 @@
 | 上传主体资质（新版）      | AdQualification->AdvertiserQualificationSubmit()         | 巨量广告             |
 | 上传资质图片              | AdQualification->FileImageAdvertiser()                   | 巨量广告             |
 | 获取星图账户信息          | AdQualification->StarInfo()                              | 巨量星图             |
+| [投放账户批量注销申请](https://open.oceanengine.com/labels/7/docs/1880454521265552) | AdQualification->AdvertiserDelete() | 巨量营销 |
+| [投放账户注销前置校验接口](https://open.oceanengine.com/labels/7/docs/1879573613339780) | AdQualification->AdvertiserDisableCheckGet() | 巨量营销 |
+| [获取投放资质](https://open.oceanengine.com/labels/37/docs/1848479321495563) | AdQualification->LocalDeliveryQualificationList() | 巨量本地推 |
+| [获取主体资质](https://open.oceanengine.com/labels/37/docs/1849311987038410) | AdQualification->LocalQualificationGet() | 巨量本地推 |
 
 ## Agency 代理商账户管理
 
@@ -100,6 +117,26 @@
 | 返点-查询返点核算流水                 | Finance->QueryRebateAccountingInfo()                  | 巨量广告           |
 | 返点-查询返点流水                     | Finance->QueryRebateBalance()                         | 巨量广告           |
 | 查询项目关联结算单信息                | Finance->QueryStatement()                             | 巨量广告           |
+| [查询代理商充值记录](https://open.oceanengine.com/labels/7/docs/1836524802345028) | Finance->AgentAdvRechargeRechargeRecord() | 巨量营销 |
+| [代理商充值校验](https://open.oceanengine.com/labels/7/docs/1832711147925257) | Finance->AgentChargeVerify() | 巨量营销 |
+| [代理商提交授信充值](https://open.oceanengine.com/labels/7/docs/1832711098846217) | Finance->AgentCreditChargeSubmit() | 巨量营销 |
+| [代理商预付充值生成汇款码](https://open.oceanengine.com/labels/7/docs/1834443692643336) | Finance->AgentPrepayChargeGenerateRemittanceCode() | 巨量营销 |
+| [资金共享-获取唯一操作id](https://open.oceanengine.com/labels/7/docs/1848384417379332) | Finance->AdBillingUniqueIdGet() | 巨量营销 |
+| [查询充值结果](https://open.oceanengine.com/labels/7/docs/1831879601111308) | Finance->ChargeResult() | 巨量营销 |
+| [投放账户充值校验](https://open.oceanengine.com/labels/7/docs/1855639332504666) | Finance->ChargeVerifyGet() | 巨量营销 |
+| [投放账户查询汇款码列表](https://open.oceanengine.com/labels/7/docs/1860068101111872) | Finance->FixRemittanceCodeListGet() | 巨量营销 |
+| [投放账户对公充值](https://open.oceanengine.com/labels/7/docs/1860068027672588) | Finance->PrepayChargeGenerateFixRemiattanceCodeCreate() | 巨量营销 |
+| [查询汇款码列表信息](https://open.oceanengine.com/labels/7/docs/1834443721254920) | Finance->RemittanceCodeList() | 巨量营销 |
+| [资金共享-查询子钱包预算](https://open.oceanengine.com/labels/7/docs/1840959608957207) | Finance->SharedWalletBudgetGet() | 巨量营销 |
+| [资金共享-设置子钱包预算](https://open.oceanengine.com/labels/7/docs/1841044638550027) | Finance->SharedWalletBudgetSubmit() | 巨量营销 |
+| [资金共享-共享钱包绑定/换绑/解绑](https://open.oceanengine.com/labels/7/docs/1848121521443095) | Finance->SharedWalletSharedRelationCreate() | 巨量营销 |
+| [资金共享-创建小钱包](https://open.oceanengine.com/labels/7/docs/1859153660820492) | Finance->SharedWalletSubWalletCreate() | 巨量营销 |
+| [资金共享-查询ADV粒度操作记录](https://open.oceanengine.com/labels/7/docs/1848384541742468) | Finance->SharedWalletWalletAdvOperationLogGet() | 巨量营销 |
+| [查询钱包粒度操作记录](https://open.oceanengine.com/labels/7/docs/1848384507795715) | Finance->SharedWalletWalletOperationLogGet() | 巨量营销 |
+| [资金共享-查询子钱包盯盘规则](https://open.oceanengine.com/labels/7/docs/1840960035997696) | Finance->SharedWalletWatchRuleGet() | 巨量营销 |
+| [资金共享-设置子钱包盯盘规则](https://open.oceanengine.com/labels/7/docs/1841044864825417) | Finance->SharedWalletWatchRuleSubmit() | 巨量营销 |
+| [钱包充值校验](https://open.oceanengine.com/labels/7/docs/1855620253598148) | Finance->WalletChargeVerifyGet() | 巨量营销 |
+| [钱包查询汇款码列表](https://open.oceanengine.com/labels/7/docs/1859992775252292) | Finance->WalletRemittanceCodeListGet() | 巨量营销 |
 
 ## Workbench 工作台账户管理
 
@@ -109,3 +146,27 @@
 | 查询合作组织                           | Workbench->BusinessPlatformPartnerOrganizationList() | 巨量广告                       |
 | 获取工作台（原纵横组织）下所有主体信息 | Workbench->BusinessPlatformCompanyInfoGet()          | 巨量广告                       |
 | 获取主体下的账户列表                   | Workbench->BusinessPlatformCompanyAccountGet()       | 巨量广告                       |
+| [获取旧版巨量引擎工作台下账户列表](https://open.oceanengine.com/labels/7/docs/1696710519607296) | Workbench->MajordomoAdvertiserSelect() | 巨量营销 |
+
+## Workbench / WorkspaceUpgrade 升级版工作台账户管理
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [获取升级版巨量引擎工作台下账户列表](https://open.oceanengine.com/labels/7/docs/1829550825614739) | Workbench->WorkspaceUpgrade->EbpAdvertiserList() | GET |
+| [创建获取升级版巨量引擎工作台账户任务](https://open.oceanengine.com/labels/7/docs/1829552494525707) | Workbench->WorkspaceUpgrade->EbpAdvertiserTaskCreate() | POST |
+| [下载获取升级版巨量引擎工作台账户任务结果](https://open.oceanengine.com/labels/7/docs/1829552986209882) | Workbench->WorkspaceUpgrade->EbpAdvertiserTaskDownload() | GET |
+| [查询获取升级版巨量引擎工作台账户任务状态](https://open.oceanengine.com/labels/7/docs/1829552777525449) | Workbench->WorkspaceUpgrade->EbpAdvertiserTaskList() | GET |
+| [获取工作台组织关系（升级版）](https://open.oceanengine.com/labels/7/docs/1829551362400384) | Workbench->WorkspaceUpgrade->EbpLevelGet() | GET |
+| [EBP用户角色接口权限查询](https://open.oceanengine.com/labels/7/docs/1872666215168064) | Workbench->WorkspaceUpgrade->EbpRolePermissionGet() | GET |
+| [工作台组织管理——查看账户绑定组织](https://open.oceanengine.com/labels/7/docs/1873740163136728) | Workbench->WorkspaceUpgrade->EbpAdvBindGroupGet() | GET |
+| [工作台组织管理——绑定账户](https://open.oceanengine.com/labels/7/docs/1873739341685916) | Workbench->WorkspaceUpgrade->EbpGroupBindAccountCreate() | POST |
+| [工作台组织管理——解绑账户](https://open.oceanengine.com/labels/7/docs/1873738023776650) | Workbench->WorkspaceUpgrade->EbpGroupBindAccountDelete() | POST |
+| [工作台组织管理——组织内账户转移](https://open.oceanengine.com/labels/7/docs/1873738841264328) | Workbench->WorkspaceUpgrade->EbpGroupBindAccountUpdate() | POST |
+| [工作台组织管理——创建子组织](https://open.oceanengine.com/labels/7/docs/1873739066289152) | Workbench->WorkspaceUpgrade->EbpSubGroupCreate() | POST |
+| [查看异步任务执行进度/结果](https://open.oceanengine.com/labels/7/docs/1873739525036032) | Workbench->WorkspaceUpgrade->EbpTaskInfoGet() | GET |
+| [添加资产共享](https://open.oceanengine.com/labels/7/docs/1848327327721671) | Workbench->WorkspaceUpgrade->ToolsEbpAssetAuth() | POST |
+| [取消资产共享](https://open.oceanengine.com/labels/7/docs/1848328204842138) | Workbench->WorkspaceUpgrade->ToolsEbpAssetAuthCancel() | POST |
+| [查询资产共享范围](https://open.oceanengine.com/labels/7/docs/1848326390305163) | Workbench->WorkspaceUpgrade->ToolsEbpAssetAuthList() | GET |
+| [获取组织认证及授权主体列表](https://open.oceanengine.com/labels/7/docs/1855089467521035) | Workbench->WorkspaceUpgrade->ToolsEbpSubjectList() | GET |
+
+工作台异步任务下载接口 `Workbench->WorkspaceUpgrade->EbpAdvertiserTaskDownload()` 返回文件内容时，使用 `send()->getBody()` 获取原始响应，不对文件调用 `getJsonBody()`。

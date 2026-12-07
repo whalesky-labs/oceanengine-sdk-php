@@ -18,6 +18,7 @@ use Core\Http\HttpRequest;
 use Core\Http\HttpResponse;
 use Core\Profile\ChainProxy;
 use Core\Profile\RequestInterface;
+use Core\Profile\TokenHeaderInterface;
 use Psr\Log\LoggerInterface;
 
 /**
@@ -31,15 +32,15 @@ class OceanEngineClient
      * @var array<string, string>
      */
     private const DEFAULT_MODULE_MAP = [
-        'Account' => 'Api\\Account',
-        'DataReports' => 'Api\\DataReports',
-        'EnterpriseAccount' => 'Api\\EnterpriseAccount',
-        'JuLiangAds' => 'Api\\JuLiangAds',
-        'JuLiangLocalPush' => 'Api\\JuLiangLocalPush',
-        'JuLiangQianChuan' => 'Api\\JuLiangQianChuan',
-        'JuLiangStarMap' => 'Api\\JuLiangStarMap',
-        'Materials' => 'Api\\Materials',
-        'Tools' => 'Api\\Tools',
+        'Account' => 'Api\Account',
+        'DataReports' => 'Api\DataReports',
+        'EnterpriseAccount' => 'Api\EnterpriseAccount',
+        'JuLiangAds' => 'Api\JuLiangAds',
+        'JuLiangLocalPush' => 'Api\JuLiangLocalPush',
+        'JuLiangQianChuan' => 'Api\JuLiangQianChuan',
+        'JuLiangStarMap' => 'Api\JuLiangStarMap',
+        'Materials' => 'Api\Materials',
+        'Tools' => 'Api\Tools',
     ];
 
     private string $accessToken;
@@ -112,7 +113,6 @@ class OceanEngineClient
      *
      * @param string $name 模块方法名
      * @param array<int, mixed> $arguments 传入参数（保留）
-     * @return mixed
      * @throws \BadMethodCallException
      */
     public function __call(string $name, array $arguments): mixed
@@ -131,7 +131,6 @@ class OceanEngineClient
      *
      * @param string $name 模块方法名
      * @param array<int, mixed> $arguments 传入参数（保留）
-     * @return mixed
      */
     public static function __callStatic(string $name, array $arguments): mixed
     {
@@ -148,9 +147,12 @@ class OceanEngineClient
         $request->check();
         $params = $request->getParams();
         $headers = [
-            'Access-Token' => $this->accessToken,
             'Content-Type' => $request->getContentType(),
         ];
+        $tokenHeader = $request instanceof TokenHeaderInterface ? $request->getAccessTokenHeader() : 'Access-Token';
+        if ($tokenHeader !== null) {
+            $headers[$tokenHeader] = $this->accessToken;
+        }
 
         if ($url === null) {
             $url = $request->getUrl();

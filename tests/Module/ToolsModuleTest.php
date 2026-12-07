@@ -12,7 +12,10 @@ declare(strict_types=1);
 
 namespace Tests\Module;
 
+use Api\Tools\ControlTask\OcProjectToolsMaterialRaiseUpdate;
 use Api\Tools\DouYinInfluencerMgmt\ToolsAwemeInfoSearch;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\Psr7\Response;
 use OceanEngineSDK\OceanEngineClient;
 use PHPUnit\Framework\TestCase;
 
@@ -33,5 +36,54 @@ final class ToolsModuleTest extends TestCase
         self::assertInstanceOf(ToolsAwemeInfoSearch::class, $request);
         self::assertSame('/2/tools/aweme_info_search/', $request->getUrl());
         self::assertSame('GET', $request->getMethod());
+    }
+
+    public function testMaterialRaiseUpdateRequestCanBeBuilt(): void
+    {
+        $client = new OceanEngineClient('token');
+
+        $request = $client->Tools()->ControlTask->OcProjectToolsMaterialRaiseUpdate();
+        $byMethod = $client->Tools()->ControlTask()->OcProjectToolsMaterialRaiseUpdate();
+
+        self::assertInstanceOf(OcProjectToolsMaterialRaiseUpdate::class, $request);
+        self::assertInstanceOf(OcProjectToolsMaterialRaiseUpdate::class, $byMethod);
+        self::assertSame('/v3.0/oc_project/tools_material_raise/update/', $request->getUrl());
+        self::assertSame('POST', $request->getMethod());
+        self::assertSame('application/json', $request->getContentType());
+        $request->check();
+        self::assertSame([], $request->getParams());
+    }
+
+    public function testMaterialRaiseUpdateSendsParametersUnchanged(): void
+    {
+        $handler = new MockHandler([
+            new Response(200, [], '{"code":0,"message":"OK","data":{"schedule_id":456}}'),
+        ]);
+        $client = new OceanEngineClient('fixture-token', httpHandler: $handler);
+        $params = [
+            'advertiser_id' => 'not-validated-by-sdk',
+            'schedule_id' => '456',
+            'raise_info' => [
+                'material_ids' => [1, 2],
+                'raise_budget' => 1.25,
+                'adjust_duration' => '0.5',
+                'schedule_name' => '素材起量调控任务',
+                'unknown_nested_field' => ['enabled' => true],
+            ],
+            'unknown_field' => ['value' => 'passthrough'],
+        ];
+
+        $request = $client->Tools()->ControlTask->OcProjectToolsMaterialRaiseUpdate()->setParams($params);
+        $response = $request->send();
+
+        self::assertSame($params, $request->getParams());
+        $httpRequest = $handler->getLastRequest();
+        self::assertNotNull($httpRequest);
+        self::assertSame('https://api.oceanengine.com/open_api/v3.0/oc_project/tools_material_raise/update/', (string) $httpRequest->getUri());
+        self::assertSame('POST', $httpRequest->getMethod());
+        self::assertSame('application/json', $httpRequest->getHeaderLine('Content-Type'));
+        self::assertSame('fixture-token', $httpRequest->getHeaderLine('Access-Token'));
+        self::assertSame($params, json_decode((string) $httpRequest->getBody(), true, 512, JSON_THROW_ON_ERROR));
+        self::assertSame(['code' => 0, 'message' => 'OK', 'data' => ['schedule_id' => 456]], $response->getJsonBody());
     }
 }
