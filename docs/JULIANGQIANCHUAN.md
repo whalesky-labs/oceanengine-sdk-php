@@ -6,6 +6,8 @@
 
 ### AccountBudget 广告账户预算
 
+`AccountBudgetUpdate()` 按官方协议使用 POST JSON 更新预算。
+
 | 方法名称         | 调用方法                             |
 | ---------------- | ------------------------------------ |
 | 获取广告账户预算 | AccountBudget->AccountBudgetGet()    |
@@ -188,3 +190,14 @@
 | 更新全域推广计划投放时间            | PCFullPromotion->QianchuanUniPromotionAdScheduleDateUpdate() |
 | 广告主申请全域推广授权              | PCFullPromotion->QianchuanUniPromotionAuthorizationApply()   |
 | 获取商品全域可授权店铺列表          | PCFullPromotion->QianchuanUniPromotionAuthorizableShopList() |
+| [全域计划升级为乘方计划](https://open.oceanengine.com/labels/12/docs/1866761206705753) | PCFullPromotion->QianchuanAdOverallMarketingUpdate() |
+| [获取乘方投放控成本计划建议支付ROI目标](https://open.oceanengine.com/labels/12/docs/1871505298758800) | PCFullPromotion->QianchuanOverallSuggestRoiGet() |
+| [删除乘方商品乘方下的抖音号](https://open.oceanengine.com/labels/12/docs/1866762361388233) | PCFullPromotion->QianchuanOverallAwemeAwemeDelete() |
+| [乘方商品-抖音号选择列表](https://open.oceanengine.com/labels/12/docs/1870942264507403) | PCFullPromotion->QianchuanOverallAwemeList() |
+| [新建乘方直播投放计划](https://open.oceanengine.com/labels/12/docs/1871954016096256) | PCFullPromotion->QianchuanOverallLiveCreate() |
+| [编辑乘方直播投放计划](https://open.oceanengine.com/labels/12/docs/1872486209713225) | PCFullPromotion->QianchuanOverallLiveUpdate() |
+| [获取直播-乘方星选素材可投商品](https://open.oceanengine.com/labels/12/docs/1872489111561108) | PCFullPromotion->QianchuanOverallStarProductGet() |
+| [新建乘方商品投放计划](https://open.oceanengine.com/labels/12/docs/1872485038037385) | PCFullPromotion->QianchuanOverallVideoCreate() |
+| [编辑乘方商品投放计划](https://open.oceanengine.com/labels/12/docs/1872485645689866) | PCFullPromotion->QianchuanOverallVideoUpdate() |
+| [获取全域投放控成本计划建议支付ROI目标](https://open.oceanengine.com/labels/12/docs/1851652691167244) | PCFullPromotion->QianchuanUniAwemeSuggestRoi() |
+| [获取全店托管计划下商品列表](https://open.oceanengine.com/labels/12/docs/1870062108453964) | PCFullPromotion->QianchuanUniPromotionPromshopProductGet() |

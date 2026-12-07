@@ -1160,6 +1160,116 @@
     "existing": false
   },
   {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanAdOverallMarketingUpdate",
+    "url_metadata": "/v1.0/qianchuan/ad/overall_marketing/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/ad/overall_marketing/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1866761206705753",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallSuggestRoiGet",
+    "url_metadata": "/v1.0/qianchuan/overall/suggest/roi/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall/suggest/roi/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1871505298758800",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallAwemeAwemeDelete",
+    "url_metadata": "/v1.0/qianchuan/overall_aweme/aweme/delete/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_aweme/aweme/delete/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1866762361388233",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallAwemeList",
+    "url_metadata": "/v1.0/qianchuan/overall_aweme/list/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_aweme/list/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1870942264507403",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallLiveCreate",
+    "url_metadata": "/v1.0/qianchuan/overall_live/create/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_live/create/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1871954016096256",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallLiveUpdate",
+    "url_metadata": "/v1.0/qianchuan/overall_live/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_live/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1872486209713225",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallStarProductGet",
+    "url_metadata": "/v1.0/qianchuan/overall_star_product/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_star_product/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1872489111561108",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallVideoCreate",
+    "url_metadata": "/v1.0/qianchuan/overall_video/create/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_video/create/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1872485038037385",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanOverallVideoUpdate",
+    "url_metadata": "/v1.0/qianchuan/overall_video/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/overall_video/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1872485645689866",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanUniAwemeSuggestRoi",
+    "url_metadata": "/v1.0/qianchuan/uni_aweme/suggest/roi/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_aweme/suggest/roi/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1851652691167244",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanUniPromotionPromshopProductGet",
+    "url_metadata": "/v1.0/qianchuan/uni_promotion/promshop/product/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_promotion/promshop/product/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1870062108453964",
+    "existing": false
+  },
+  {
     "class": "Api\\Tools\\GlobalPlanningTool\\QianChuanAdControlTaskList",
     "url_metadata": "/v1.0/qianchuan/uni_promotion/ad/control_task/list/",
     "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/list/",
@@ -1188,6 +1298,16 @@
     "auth_header": "Access-Token",
     "url": "https://open.oceanengine.com/labels/12/docs/1865675229008199",
     "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\AdvertisingMgmt\\AccountBudget\\AccountBudgetUpdate",
+    "url_metadata": "/v1.0/qianchuan/account/budget/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/account/budget/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1777637543919619",
+    "existing": true
   },
   {
     "class": "Api\\JuLiangStarMap\\MassiveStarMap\\StarVasGetBoostGroupOptions",
@@ -1260,6 +1380,196 @@
     "existing": false
   },
   {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\AdsManagement\\LocalPromotionCostProtectStatusGet",
+    "url_metadata": "/v3.0/local/promotion/cost_protect_status/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/promotion/cost_protect_status/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1866308600274000",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\AdsManagement\\LocalPromotionDelete",
+    "url_metadata": "/v3.0/local/promotion/delete/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/promotion/delete/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1866307400506627",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\AdsManagement\\LocalPromotionRejectReasonGet",
+    "url_metadata": "/v3.0/local/promotion/reject_reason/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/promotion/reject_reason/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848484376642649",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalConsultAwameListGet",
+    "url_metadata": "/v3.0/local/consult_awame_list/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/consult_awame_list/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848483292162059",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalMarketPageGet",
+    "url_metadata": "/v3.0/local/market_page/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/market_page/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848482831406092",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalMarketPageListGet",
+    "url_metadata": "/v3.0/local/market_page_list/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/market_page_list/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848482084888708",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalProjectDelete",
+    "url_metadata": "/v3.0/local/project/delete/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/project/delete/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1866308320649799",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalProjectWeekScheduleUpdate",
+    "url_metadata": "/v3.0/local/project/week_schedule/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/project/week_schedule/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848483664605003",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalToolPackDetail",
+    "url_metadata": "/v3.0/local/tool_pack/detail/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/tool_pack/detail/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848481896981834",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalToolPackListGet",
+    "url_metadata": "/v3.0/local/tool_pack_list/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/tool_pack_list/get/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848481263218688",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalOcMaterialGet",
+    "url_metadata": "/v3.0/local/oc_material/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/oc_material/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1872559916484608",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalOcProjectCreate",
+    "url_metadata": "/v3.0/local/oc_project/create/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/oc_project/create/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1881349503464536",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalOcProjectGet",
+    "url_metadata": "/v3.0/local/oc_project/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/oc_project/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1872563621154816",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalOcProjectList",
+    "url_metadata": "/v3.0/local/oc_project/list/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/oc_project/list/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1872561465118212",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\ProjectManagement\\LocalOcProjectUpdate",
+    "url_metadata": "/v3.0/local/oc_project/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/oc_project/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1881101948738568",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushMaterials\\LocalCarouselUpdate",
+    "url_metadata": "/v3.0/local/carousel/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/carousel/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1881480225749203",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushMaterials\\LocalFileCarouselList",
+    "url_metadata": "/v3.0/local/file/carousel/list/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/file/carousel/list/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1849312906748032",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushMaterials\\LocalImageGet",
+    "url_metadata": "/v3.0/local/image/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/image/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1881480222378008",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushMaterials\\LocalImageUpload",
+    "url_metadata": "/v3.0/local/image/upload/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/image/upload/",
+    "method": "POST",
+    "content_type": "multipart/form-data",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1851654919296067",
+    "existing": false
+  },
+  {
     "class": "Api\\Account\\AdQualification\\LocalDeliveryQualificationList",
     "url_metadata": "/v3.0/local/delivery_qualification/list/",
     "request_url": "https://api.oceanengine.com/open_api/v3.0/local/delivery_qualification/list/",
@@ -1277,6 +1587,26 @@
     "content_type": "application/json",
     "auth_header": "Access-Token",
     "url": "https://open.oceanengine.com/labels/37/docs/1849311987038410",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\AccountBudget\\LocalAdvertiserBudgetGet",
+    "url_metadata": "/v3.0/local/advertiser/budget/get/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/advertiser/budget/get/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1848476262968665",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangLocalPush\\LocalPushAds\\AccountBudget\\LocalBudgetUpdate",
+    "url_metadata": "/v3.0/local/budget/update/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/local/budget/update/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/37/docs/1866308787374080",
     "existing": false
   },
   {
