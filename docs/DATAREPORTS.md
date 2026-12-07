@@ -14,6 +14,9 @@
 | 代理商消耗报表数据           | AdsProDataReports->AgentAdvCostReportListQuery() | 巨量广告、巨量千川   |
 | 代理商竞价投放数据           | AdsProDataReports->AgentAdvBiddingListQuery()    | 巨量广告、巨量本地推 |
 | 代理商品牌投放数据           | AdsProDataReports->AgentAdvBrandListQuery()      | 巨量广告、巨量本地推 |
+| [自定义报表—创建异步任务](https://open.oceanengine.com/labels/7/docs/1769188789062663) | AdsProDataReports->ReportCustomAsyncTaskCreate() | 巨量营销 |
+| [自定义报表—获取下载结果](https://open.oceanengine.com/labels/7/docs/1769190063706123) | AdsProDataReports->ReportCustomAsyncTaskDownload() | 巨量营销 |
+| [自定义报表—获取异步任务列表](https://open.oceanengine.com/labels/7/docs/1769189735826436) | AdsProDataReports->ReportCustomAsyncTaskGet() | 巨量营销 |
 
 ## LiveStreamReports 直播分析数据报表
 
@@ -23,6 +26,8 @@
 | 直播间分析报表     | LiveStreamReports->ReportLiveRoomAnalysisGet()         | 巨量广告 |
 | 直播间流量来源报表 | LiveStreamReports->ReportLiveRoomFlowCategoryGet()     | 巨量广告 |
 | 直播受众分析报表   | LiveStreamReports->ReportLiveRoomAudiencePortraitGet() | 巨量广告 |
+| [直播间分析报表【新】](https://open.oceanengine.com/labels/7/docs/1844117189152843) | LiveStreamReports->ReportLiveRoomAnalysisGetV3() | 巨量营销 |
+| [直播间受众分析报表【新】](https://open.oceanengine.com/labels/7/docs/1844124823356825) | LiveStreamReports->ReportLiveRoomAudiencePortraitGetV3() | 巨量营销 |
 
 ## LandingPageReports 落地页数据报表
 
@@ -94,3 +99,4 @@
 | 获取全域推广抖音号维度数据      | GlobalData->QianChuanReportUniPromotionDimensionDataAuthorGet() | 巨量千川 |
 | 获取全域素材数据-可用指标和维度 | GlobalData->QianChuanReportCustomConfigGet()                    | 巨量千川 |
 | 获取全域素材数据                | GlobalData->QianChuanReportCustomGet()                          | 巨量千川 |
+| [获取千川投放账户维度数据](https://open.oceanengine.com/labels/12/docs/1865675229008199) | GlobalData->QianchuanReportAllPromotionGet() | 巨量千川 |

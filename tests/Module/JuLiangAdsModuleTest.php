@@ -12,6 +12,8 @@ declare(strict_types=1);
 
 namespace Tests\Module;
 
+use Api\JuLiangAds\AdsPro\ProjectManagement\ProjectCreate;
+use Api\JuLiangAds\AdsSmart\SmartProjectManagement\StdProjectCreate;
 use Api\JuLiangAds\ProductManagement\WorkspaceUpgrade\DpaLibraryList;
 use OceanEngineSDK\OceanEngineClient;
 use PHPUnit\Framework\TestCase;
@@ -22,6 +24,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class JuLiangAdsModuleTest extends TestCase
 {
+    public function testExistingProjectManagementShortcutRemainsUnambiguous(): void
+    {
+        $client = new OceanEngineClient('token');
+
+        self::assertInstanceOf(ProjectCreate::class, $client->JuLiangAds()->ProjectManagement->ProjectCreate());
+        self::assertInstanceOf(StdProjectCreate::class, $client->JuLiangAds()->AdsSmart->SmartProjectManagement->StdProjectCreate());
+    }
+
     public function testWorkspaceUpgradeRequestCanBeBuilt(): void
     {
         $client = new OceanEngineClient('token');

@@ -58,3 +58,20 @@
 | Adv 创建前测任务                             | ImageVideoMgmt->DiagnosisTaskAdvCreate()              | 巨量广告                       |
 | Adv 获取任务列表                             | ImageVideoMgmt->DiagnosisTaskAdvList()                | 巨量广告                       |
 | Adv 轮询任务结果                             | ImageVideoMgmt->DiagnosisTaskAdvGet()                 | 巨量广告                       |
+| [获取账户可用的组织视频列表](https://open.oceanengine.com/labels/7/docs/1847847898159115) | ImageVideoMgmt->FileEbpVideoGet() | 巨量营销 |
+| [获取素材诊断-重复投放风险](https://open.oceanengine.com/labels/7/docs/1882253520784460) | ImageVideoMgmt->MaterialDuplicateRiskGet() | 巨量营销 |
+
+## PlayableMgmt 试玩/直玩素材管理
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [上传试玩/直玩素材](https://open.oceanengine.com/labels/7/docs/1836623015076167) | PlayableMgmt->FilePlayableCreate() | POST |
+| [获取试玩/直玩素材列表](https://open.oceanengine.com/labels/7/docs/1836615534374475) | PlayableMgmt->FilePlayableList() | GET |
+
+## PlayableMgmt / WorkspaceUpgrade 工作台试玩/直玩素材管理
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [EBP组织-删除试玩/直玩素材](https://open.oceanengine.com/labels/7/docs/1870677089664795) | PlayableMgmt->WorkspaceUpgrade->ToolsEbpPlayableDelete() | POST |
+| [获取账户可用的组织试玩/直玩素材](https://open.oceanengine.com/labels/7/docs/1870677509430347) | PlayableMgmt->WorkspaceUpgrade->ToolsEbpPlayableList() | GET |
+| [升级版工作台组织上传试玩/直玩素材](https://open.oceanengine.com/labels/7/docs/1870677384747337) | PlayableMgmt->WorkspaceUpgrade->ToolsEbpPlayableUpload() | POST |

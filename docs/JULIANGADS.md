@@ -48,6 +48,8 @@
 | 获取预算组列表       | ProjectManagement->BudgetGroupList()             |
 | 删除预算组           | ProjectManagement->BudgetGroupDelete()           |
 | 创建预算组           | ProjectManagement->BudgetGroupCreate()           |
+| [批量更新项目出价](https://open.oceanengine.com/labels/7/docs/1858174581876745) | AdsPro->ProjectManagement->ProjectCpaBidUpdate() |
+| [批量更新深层项目出价](https://open.oceanengine.com/labels/7/docs/1858175093068809) | AdsPro->ProjectManagement->ProjectDeepCpaBidUpdate() |
 
 ### SearchAdTool 搜索广告投放工具
 
@@ -187,3 +189,50 @@
 | 编辑通用版商品库商品       | WorkspaceUpgrade->DpaProductUpdate()     |
 | 创建/编辑升级版商品        | WorkspaceUpgrade->DpaClueProductSave()   |
 | 新建通用版商品             | WorkspaceUpgrade->DpaProductCreate()     |
+| [获取账户可投品牌列表](https://open.oceanengine.com/labels/7/docs/1866516136873355) | ProductManagement->WorkspaceUpgrade->DpaBrandAdvAuthFuzzyGet() |
+| [获取账户可用品牌行业信息](https://open.oceanengine.com/labels/7/docs/1866517384079625) | ProductManagement->WorkspaceUpgrade->DpaBrandAdvAuthIndustryGet() |
+
+## AdsSmart / OptimizationGoals 智擎版优化目标
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [标准项目下获取可用深度优化方式](https://open.oceanengine.com/labels/7/docs/1865818869111811) | AdsSmart->OptimizationGoals->EventManagerDbtGet() | GET |
+| [标准项目下获取可用优化目标](https://open.oceanengine.com/labels/7/docs/1865817103800970) | AdsSmart->OptimizationGoals->EventManagerOptimizedGoalGet() | GET |
+
+## AdsSmart / SmartProjectManagement 智擎版项目管理
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [批量添加投放项目下素材](https://open.oceanengine.com/labels/7/docs/1854929666566346) | AdsSmart->SmartProjectManagement->OcProjectMaterialCreate() | POST |
+| [删除投放项目下素材](https://open.oceanengine.com/labels/7/docs/1854929995241483) | AdsSmart->SmartProjectManagement->OcProjectMaterialDelete() | POST |
+| [获取投放项目下素材](https://open.oceanengine.com/labels/7/docs/1854927239666825) | AdsSmart->SmartProjectManagement->OcProjectMaterialGet() | GET |
+| [批量修改投放项目下素材状态](https://open.oceanengine.com/labels/7/docs/1854930119140363) | AdsSmart->SmartProjectManagement->OcProjectMaterialStatusUpdate() | POST |
+| [获取投放项目审核建议](https://open.oceanengine.com/labels/7/docs/1854930234989579) | AdsSmart->SmartProjectManagement->OcProjectRejectReasonGet() | GET |
+| [获取项目/调控任务保障历史列表](https://open.oceanengine.com/labels/7/docs/1872131888860160) | AdsSmart->SmartProjectManagement->OcProjectToolsCompensateHistoryListGet() | GET |
+| [创建标准项目](https://open.oceanengine.com/labels/7/docs/1865819566002436) | AdsSmart->SmartProjectManagement->StdProjectCreate() | POST |
+| [获取标准项目列表](https://open.oceanengine.com/labels/7/docs/1865805197120905) | AdsSmart->SmartProjectManagement->StdProjectList() | GET |
+| [更新标准项目](https://open.oceanengine.com/labels/7/docs/1865873315616282) | AdsSmart->SmartProjectManagement->StdProjectUpdate() | POST |
+| [更新项目自选素材状态](https://open.oceanengine.com/labels/7/docs/1869423189855306) | AdsSmart->SmartProjectManagement->ToolsProjectMaterialTypeUpdate() | POST |
+| [获取全域创编可用抖音号](https://open.oceanengine.com/labels/7/docs/1854930373174281) | AdsSmart->SmartProjectManagement->UniProjectAwemeAuthorizedGet() | GET |
+| [编辑全域投放项目](https://open.oceanengine.com/labels/7/docs/1854910852321354) | AdsSmart->SmartProjectManagement->UniProjectUpdate() | POST |
+| [获取全域投放项目列表](https://open.oceanengine.com/labels/7/docs/1854926110406984) | AdsSmart->SmartProjectManagement->UniProjectListGet() | GET |
+
+## DataReporting / ConversionAuth 转化回传鉴权管理
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [新增公钥](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthAddPublicKey() | POST |
+| [删除公钥](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthDelPublicKey() | POST |
+| [关闭鉴权](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthDisable() | POST |
+| [开启鉴权](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthEnable() | POST |
+| [查询全部公钥](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthGetAllPublicKeys() | GET |
+| [查询鉴权开启状态](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthGetAuthStatus() | GET |
+| [查询公钥](https://open.oceanengine.com/labels/7/docs/1727544879404043) | DataReporting->ConversionAuth->EventManagerAuthGetPublicKey() | GET |
+
+转化回传鉴权管理接口沿用官方 `ad.oceanengine.com` 地址，参数（包括调用方生成的签名）通过 `setParams()` 透传。SDK 不生成密钥或编排鉴权流程。
+
+## FeiyuLeads 飞鱼线索管理补充
+
+| 方法名称 | 调用方法 | 请求方式 |
+| -------- | -------- | -------- |
+| [私信线索转化回传接口](https://open.oceanengine.com/labels/7/docs/1826462960148556) | FeiyuLeads->ToolsCluePrivateMessageCallback() | POST |
