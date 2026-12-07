@@ -15,6 +15,8 @@ namespace Tests\Unit;
 use Api\Account\AccountRel\Oauth2AdvertiserGet;
 use Api\Materials\ImageVideoMgmt\FileVideoAd;
 use Core\Http\HttpRequest;
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\Psr7\Response;
 use OceanEngineSDK\OceanEngineAuth;
 use OceanEngineSDK\OceanEngineClient;
 use PHPUnit\Framework\TestCase;
@@ -55,6 +57,7 @@ final class HttpRequestLoopbackTest extends TestCase
 
             if ($hookFlags === null) {
                 $this->assertHttpRoundTrips($url, $expectIdentity);
+                $this->assertInjectedHandlerStillTakesPriority($url);
                 return;
             }
 
@@ -62,6 +65,7 @@ final class HttpRequestLoopbackTest extends TestCase
             \Swoole\Coroutine\run(function () use ($url, $hookFlags, $expectIdentity): void {
                 self::assertSame($hookFlags, Runtime::getHookFlags());
                 $this->assertHttpRoundTrips($url, $expectIdentity);
+                $this->assertInjectedHandlerStillTakesPriority($url);
             });
         } finally {
             proc_terminate($server);
@@ -86,6 +90,15 @@ final class HttpRequestLoopbackTest extends TestCase
             }
         }
         return $modes;
+    }
+
+    private function assertInjectedHandlerStillTakesPriority(string $url): void
+    {
+        $handler = new MockHandler([new Response(200, [], '{"source":"custom-handler"}')]);
+        $client = new OceanEngineClient('fixture-token', serverUrl: $url, httpHandler: $handler);
+
+        self::assertSame(['source' => 'custom-handler'], $client->Account()->AccountRel->Oauth2AdvertiserGet()->send()->getJsonBody());
+        self::assertCount(0, $handler);
     }
 
     private function assertHttpRoundTrips(string $url, bool $expectIdentity): void

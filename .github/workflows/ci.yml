@@ -6,7 +6,22 @@ on:
 
 jobs:
   test:
+    name: PHP ${{ matrix.php }} / Guzzle ${{ matrix.guzzle }} / ${{ matrix.runtime }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["8.0", "8.2"]
+        guzzle: ["^7.16.3", "^8.0.0"]
+        runtime: [cli]
+        include:
+          - php: "8.2"
+            guzzle: "^7.16.3"
+            runtime: swoole
+          - php: "8.2"
+            guzzle: "^8.0.0"
+            runtime: swoole
 
     steps:
       - name: Checkout code
@@ -17,8 +32,15 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.2"
+          php-version: ${{ matrix.php }}
+          extensions: ${{ matrix.runtime == 'swoole' && 'curl, dom, mbstring, xml, xmlwriter, swoole-6.2.2' || 'curl, dom, mbstring, xml, xmlwriter' }}
+          tools: composer:v2
           coverage: none
+
+      - name: Verify Swoole hook support
+        if: matrix.runtime == 'swoole'
+        run: |
+          php -r 'exit(extension_loaded("swoole") && defined("SWOOLE_HOOK_CURL") && defined("SWOOLE_HOOK_NATIVE_CURL") ? 0 : 1);'
 
       - name: Validate project rules
         run: php scripts/project-rules.php validate
@@ -36,7 +58,12 @@ jobs:
         run: composer validate --no-check-lock
 
       - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction --no-progress
+        env:
+          GUZZLE_CONSTRAINT: ${{ matrix.guzzle }}
+        run: composer update --with "guzzlehttp/guzzle:${GUZZLE_CONSTRAINT}" --prefer-dist --no-interaction --no-progress
 
       - name: Run tests
         run: composer test
+
+      - name: Run local transport integration test
+        run: composer test:integration:file -- tests/Integration/ApiTransportIntegrationTest.php

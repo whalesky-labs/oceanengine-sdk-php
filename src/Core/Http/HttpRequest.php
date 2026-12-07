@@ -15,11 +15,12 @@ namespace Core\Http;
 use Core\Exception\InvalidParamException;
 use Core\Exception\OceanEngineException;
 use GuzzleHttp\Client;
-use GuzzleHttp\Exception\ConnectException;
-use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Exception\ServerException;
+use GuzzleHttp\Exception\TransferException;
+use GuzzleHttp\Handler\CurlHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
+use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Log\LoggerInterface;
@@ -102,8 +103,9 @@ class HttpRequest
 
         try {
             $response = $client->request($method, $url, $options);
-        } catch (RequestException $e) {
-            $response = $e->getResponse();
+        } catch (TransferException $e) {
+            // Guzzle 8 仅在 ResponseException 上提供 getResponse()。
+            $response = method_exists($e, 'getResponse') ? $e->getResponse() : null;
             $statusCode = $response?->getStatusCode();
             $responseBody = $response !== null ? (string) $response->getBody() : null;
             if ($logger !== null && $response !== null) {
@@ -139,85 +141,6 @@ class HttpRequest
         $httpResponse->setStatus($response->getStatusCode());
 
         return $httpResponse;
-    }
-
-    /**
-     * 发送上传请求。
-     *
-     * @param array<string, mixed>|string|null $postFields
-     * @param array<string, string> $headers
-     * @param array<string, mixed> $config
-     */
-    private static function sendUploadRequest(
-        string $url,
-        string $method,
-        null|array|string $postFields,
-        array $headers,
-        array $config
-    ): HttpResponse {
-        if (! is_array($postFields)) {
-            throw new InvalidParamException('Upload request post fields must be an array.', 400);
-        }
-
-        $curlHandle = curl_init();
-        if ($curlHandle === false) {
-            throw new OceanEngineException('HTTP Request Error: failed to initialize cURL upload handle.', 500);
-        }
-
-        $curlOptions = self::buildUploadCurlOptions($url, $method, $postFields, $headers, $config);
-        $logger = $config['response_logger'];
-        $responseHeaders = [];
-
-        if ($logger !== null) {
-            $curlOptions[CURLOPT_HEADERFUNCTION] = static function ($handle, string $line) use (&$responseHeaders): int {
-                if (str_starts_with($line, 'HTTP/')) {
-                    $responseHeaders = [];
-                } else {
-                    [$name, $value] = array_pad(explode(':', $line, 2), 2, '');
-                    $name = strtolower($name);
-                    if ($name === 'content-encoding' || $name === 'content-length') {
-                        $responseHeaders[$name] = trim($value);
-                    }
-                }
-
-                return strlen($line);
-            };
-        }
-
-        curl_setopt_array($curlHandle, $curlOptions);
-
-        try {
-            $rawResponse = curl_exec($curlHandle);
-            if ($rawResponse === false) {
-                $errorCode = curl_errno($curlHandle);
-                $errorMessage = curl_error($curlHandle);
-
-                throw new OceanEngineException(
-                    'HTTP Request Error: cURL error ' . $errorCode . ': ' . $errorMessage . ' for ' . $url,
-                    400
-                );
-            }
-
-            $statusCode = (int) curl_getinfo($curlHandle, CURLINFO_HTTP_CODE);
-            $responseBody = (string) $rawResponse;
-            if ($logger !== null) {
-                self::logResponse(
-                    $logger,
-                    $statusCode,
-                    strlen($responseBody),
-                    $responseHeaders['content-encoding'] ?? '',
-                    $responseHeaders['content-length'] ?? ''
-                );
-            }
-
-            $httpResponse = new HttpResponse();
-            $httpResponse->setBody($responseBody);
-            $httpResponse->setStatus($statusCode);
-
-            return $httpResponse;
-        } finally {
-            curl_close($curlHandle);
-        }
     }
 
     /**
@@ -315,6 +238,85 @@ class HttpRequest
     }
 
     /**
+     * 发送上传请求。
+     *
+     * @param null|array<string, mixed>|string $postFields
+     * @param array<string, string> $headers
+     * @param array<string, mixed> $config
+     */
+    private static function sendUploadRequest(
+        string $url,
+        string $method,
+        null|array|string $postFields,
+        array $headers,
+        array $config
+    ): HttpResponse {
+        if (! is_array($postFields)) {
+            throw new InvalidParamException('Upload request post fields must be an array.', 400);
+        }
+
+        $curlHandle = curl_init();
+        if ($curlHandle === false) {
+            throw new OceanEngineException('HTTP Request Error: failed to initialize cURL upload handle.', 500);
+        }
+
+        $curlOptions = self::buildUploadCurlOptions($url, $method, $postFields, $headers, $config);
+        $logger = $config['response_logger'];
+        $responseHeaders = [];
+
+        if ($logger !== null) {
+            $curlOptions[CURLOPT_HEADERFUNCTION] = static function ($handle, string $line) use (&$responseHeaders): int {
+                if (str_starts_with($line, 'HTTP/')) {
+                    $responseHeaders = [];
+                } else {
+                    [$name, $value] = array_pad(explode(':', $line, 2), 2, '');
+                    $name = strtolower($name);
+                    if ($name === 'content-encoding' || $name === 'content-length') {
+                        $responseHeaders[$name] = trim($value);
+                    }
+                }
+
+                return strlen($line);
+            };
+        }
+
+        curl_setopt_array($curlHandle, $curlOptions);
+
+        try {
+            $rawResponse = curl_exec($curlHandle);
+            if ($rawResponse === false) {
+                $errorCode = curl_errno($curlHandle);
+                $errorMessage = curl_error($curlHandle);
+
+                throw new OceanEngineException(
+                    'HTTP Request Error: cURL error ' . $errorCode . ': ' . $errorMessage . ' for ' . $url,
+                    400
+                );
+            }
+
+            $statusCode = (int) curl_getinfo($curlHandle, CURLINFO_HTTP_CODE);
+            $responseBody = (string) $rawResponse;
+            if ($logger !== null) {
+                self::logResponse(
+                    $logger,
+                    $statusCode,
+                    strlen($responseBody),
+                    $responseHeaders['content-encoding'] ?? '',
+                    $responseHeaders['content-length'] ?? ''
+                );
+            }
+
+            $httpResponse = new HttpResponse();
+            $httpResponse->setBody($responseBody);
+            $httpResponse->setStatus($statusCode);
+
+            return $httpResponse;
+        } finally {
+            curl_close($curlHandle);
+        }
+    }
+
+    /**
      * @param array<string, mixed> $config
      */
     private static function getClient(array $config, string $runtimeMode): Client
@@ -341,7 +343,12 @@ class HttpRequest
      */
     private static function createClient(array $config): Client
     {
-        $stack = HandlerStack::create($config['handler'] ?? null);
+        $handler = $config['handler'] ?? null;
+        if ($handler === null && self::usesLegacyCurlHook()) {
+            // 不保留 legacy Hook 句柄，避免 Guzzle 8 清理其不支持的 cURL 回调选项。
+            $handler = new CurlHandler(['handle_factory' => new LegacyCurlFactory()]);
+        }
+        $stack = HandlerStack::create($handler);
 
         if ($config['enable_retry']) {
             $stack->push(self::createRetryMiddleware($config));
@@ -402,7 +409,7 @@ class HttpRequest
                     return false;
                 }
 
-                if ($exception instanceof ConnectException) {
+                if ($exception instanceof NetworkExceptionInterface) {
                     return true;
                 }
 
@@ -638,10 +645,6 @@ class HttpRequest
         return $normalized === [] ? $default : array_values(array_unique($normalized));
     }
 
-    /**
-     * @param mixed $value
-     * @param bool|string $default
-     */
     private static function normalizeVerifyValue(mixed $value, bool|string $default): bool|string
     {
         if (is_bool($value)) {

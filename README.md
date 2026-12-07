@@ -13,9 +13,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PHP-%3E%3D8.1-777BB4?logo=php&logoColor=white" alt="PHP >= 8.1">
+  <img src="https://img.shields.io/badge/PHP-%3E%3D8.0-777BB4?logo=php&logoColor=white" alt="PHP >= 8.0">
   <img src="https://img.shields.io/badge/Composer-package-885630?logo=composer&logoColor=white" alt="Composer package">
-  <img src="https://img.shields.io/badge/Guzzle-7.x-0E83CD" alt="Guzzle 7.x">
+  <img src="https://img.shields.io/badge/Guzzle-7.x%20%7C%208.x-0E83CD" alt="Guzzle 7.x / 8.x">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
 </p>
 
@@ -44,7 +44,7 @@
 ### 环境要求
 
 - **PHP >= 8.0**
-- **GuzzleHttp 7.0+** (自动安装)
+- **GuzzleHttp `^7.16.3 || ^8.0.0`** (自动安装)
 - **推荐使用 Composer** 安装依赖
 
 ### 安装

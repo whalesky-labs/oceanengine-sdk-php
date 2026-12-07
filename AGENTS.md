@@ -13,7 +13,7 @@
 
 - 项目：巨量引擎开放平台 PHP SDK。
 - 运行时最低版本：PHP `>=8.0`。
-- 主要 HTTP 依赖：GuzzleHttp `^7.0`。
+- 主要 HTTP 依赖：GuzzleHttp `^7.16.3 || ^8.0.0`。
 - `src/Core/`：客户端、HTTP、异常、自动加载和基础请求能力。
 - `src/Api/`：账号、广告、千川、星图、本地推、素材、数据报表和工具等 API 模块。
 - `src/Oauth/`：OAuth 授权与 Token 能力。
