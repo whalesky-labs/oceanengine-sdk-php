@@ -59,6 +59,8 @@
 
 ### GlobalPromotion 全域推广
 
+平台将于 2027 年 1 月 4 日下线全域计划新建和编辑接口，涉及 `UniAwemeAdCreate()` 和 `UniAwemeAdUpdate()`。迁移方式见 [PCFullPromotion](#pcfullpromotion-千川-pc-全域推广)。
+
 | 方法名称                   | 调用方法                                        |
 | -------------------------- | ----------------------------------------------- |
 | 新建全域推广计划           | GlobalPromotion->UniAwemeAdCreate()             |
@@ -67,7 +69,7 @@
 | 获取全域预估效果           | GlobalPromotion->UniAwemeEstimateEffect()       |
 | 获取全域建议预算           | GlobalPromotion->UniAwemeSuggestBudget()        |
 | 获取全域推广广告详情       | GlobalPromotion->UniPromotionAdDetail()         |
-| 删除全域推广广告素材       | GlobalPromotion->UniPromotionAdMaterialDelete() |
+| [删除全域推广广告素材（POST JSON）](https://open.oceanengine.com/labels/12/docs/1804363891396633) | GlobalPromotion->UniPromotionAdMaterialDelete() |
 | 获取全域推广广告素材       | GlobalPromotion->UniPromotionAdMaterialGet()    |
 | 更新全域推广广告状态       | GlobalPromotion->UniPromotionAdStatusUpdate()   |
 | 获取全域推广广告屏蔽素材   | GlobalPromotion->UniPromotionBlockMaterialGet() |
@@ -166,6 +168,10 @@
 
 ## PCFullPromotion 千川 PC 全域推广
 
+根据[平台公告](https://open.oceanengine.com/changelog/1876384474981383)，自 2027 年 1 月 4 日起，全域计划停止新建、编辑、复制和开启，计划状态仅支持暂停和删除。全域计划也将停止支持增删素材、删除商品以及修改名称、预算、支付 ROI 目标和投放时间。
+
+已有全域计划可通过 `QianchuanAdOverallMarketingUpdate()` 升级为乘方计划。新建或编辑乘方计划时，直播投放使用 `QianchuanOverallLiveCreate()` 和 `QianchuanOverallLiveUpdate()`，商品投放使用 `QianchuanOverallVideoCreate()` 和 `QianchuanOverallVideoUpdate()`。
+
 | 方法名称                            | 调用方法                                                     |
 | ----------------------------------- | ------------------------------------------------------------ |
 | 新建全域推广计划                    | PCFullPromotion->QianchuanUniAwemeAdCreate()                 |
@@ -175,7 +181,7 @@
 | 获取全域推广计划详情                | PCFullPromotion->QianchuanUniPromotionAdDetail()             |
 | 获取全域推广计划下素材              | PCFullPromotion->QianchuanUniPromotionAdMaterialGet()        |
 | 添加全域推广计划下素材              | PCFullPromotion->QianchuanUniPromotionAdMaterialAdd()        |
-| 删除全域推广计划下素材              | PCFullPromotion->QianchuanUniPromotionAdMaterialDelete()     |
+| [删除全域推广计划下素材（POST JSON）](https://open.oceanengine.com/labels/12/docs/1804363891396633) | PCFullPromotion->QianchuanUniPromotionAdMaterialDelete() |
 | 获取全域计划下商品列表              | PCFullPromotion->QianchuanUniPromotionAdProductGet()         |
 | 删除全域计划下商品                  | PCFullPromotion->QianchuanUniPromotionAdProductDelete()      |
 | 获取可投全域推广抖音号列表          | PCFullPromotion->QianchuanUniAwemeAuthorizedGet()            |

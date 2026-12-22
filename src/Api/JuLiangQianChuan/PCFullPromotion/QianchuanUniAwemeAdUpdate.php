@@ -17,6 +17,8 @@ use Core\Profile\RpcRequest;
 /**
  * Name 编辑全域推广计划
  * Class QianchuanUniAwemeAdUpdate.
+ *
+ * @deprecated 平台将于 2027-01-04 下线该接口，请按投放类型使用 PCFullPromotion 下的 QianchuanOverallLiveUpdate 或 QianchuanOverallVideoUpdate
  */
 class QianchuanUniAwemeAdUpdate extends RpcRequest
 {

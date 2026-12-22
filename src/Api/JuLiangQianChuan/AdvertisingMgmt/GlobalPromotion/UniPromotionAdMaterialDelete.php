@@ -22,7 +22,7 @@ class UniPromotionAdMaterialDelete extends RpcRequest
 {
     protected string $url = '/v1.0/qianchuan/uni_promotion/ad/material/delete/';
 
-    protected string $method = 'GET';
+    protected string $method = 'POST';
 
     protected string $content_type = 'application/json';
 

@@ -5,6 +5,8 @@
 
 ## GlobalPlanningTool 全域计划调控工具
 
+自 2027 年 1 月 4 日起，全域计划的调控任务和直播一键控量计划仅支持暂停、结束、删除，停止支持创建及修改设置、预算和投放时长。详见[千川乘方升级公告](https://open.oceanengine.com/changelog/1876384474981383)。
+
 `QianChuanAdControlTaskList()` 按官方协议使用 GET，参数放入查询串。
 
 | 方法名称                       | 调用方法                                                            | 支持平台 |

@@ -1,0 +1,62 @@
+[
+  {
+    "class": "Api\\Account\\AdQualification\\AdvertiserCancelBatchList",
+    "url_metadata": "/2/advertiser/cancel_batch/list/",
+    "request_url": "https://api.oceanengine.com/open_api/2/advertiser/cancel_batch/list/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/7/docs/1884883272266955",
+    "existing": false
+  },
+  {
+    "class": "Api\\Account\\AdQualification\\AdvertiserCancelDetailList",
+    "url_metadata": "/2/advertiser/cancel_detail/list/",
+    "request_url": "https://api.oceanengine.com/open_api/2/advertiser/cancel_detail/list/",
+    "method": "GET",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/7/docs/1884883700565385",
+    "existing": false
+  },
+  {
+    "class": "Api\\Account\\AdQualification\\AdvertiserBatchApplyRecoveryCreate",
+    "url_metadata": "/2/advertiser/batch_apply_recovery/create/",
+    "request_url": "https://api.oceanengine.com/open_api/2/advertiser/batch_apply_recovery/create/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/7/docs/1884884490834392",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangAds\\AdsSmart\\SmartProjectManagement\\UniProjectCreate",
+    "url_metadata": "/v3.0/uni_project/create/",
+    "request_url": "https://api.oceanengine.com/open_api/v3.0/uni_project/create/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/7/docs/1854206019149016",
+    "existing": false
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\AdvertisingMgmt\\GlobalPromotion\\UniPromotionAdMaterialDelete",
+    "url_metadata": "/v1.0/qianchuan/uni_promotion/ad/material/delete/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_promotion/ad/material/delete/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1804363891396633",
+    "existing": true
+  },
+  {
+    "class": "Api\\JuLiangQianChuan\\PCFullPromotion\\QianchuanUniPromotionAdMaterialDelete",
+    "url_metadata": "/v1.0/qianchuan/uni_promotion/ad/material/delete/",
+    "request_url": "https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_promotion/ad/material/delete/",
+    "method": "POST",
+    "content_type": "application/json",
+    "auth_header": "Access-Token",
+    "url": "https://open.oceanengine.com/labels/12/docs/1804363891396633",
+    "existing": true
+  }
+]

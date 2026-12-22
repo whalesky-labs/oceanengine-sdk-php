@@ -20,8 +20,6 @@ class HttpResponse
 
     /**
      * 获取原始响应体。
-     *
-     * @return string
      */
     public function getBody(): string
     {
@@ -32,7 +30,6 @@ class HttpResponse
      * 设置原始响应体。
      *
      * @param string $body 原始响应体
-     * @return void
      */
     public function setBody(string $body): void
     {
@@ -41,8 +38,6 @@ class HttpResponse
 
     /**
      * 获取 HTTP 状态码。
-     *
-     * @return int
      */
     public function getStatus(): int
     {
@@ -53,7 +48,6 @@ class HttpResponse
      * 设置 HTTP 状态码。
      *
      * @param int $status HTTP 状态码
-     * @return void
      */
     public function setStatus(int $status): void
     {
@@ -62,8 +56,6 @@ class HttpResponse
 
     /**
      * 判断 HTTP 状态是否成功（2xx）。
-     *
-     * @return bool
      */
     public function isSuccess(): bool
     {

@@ -41,11 +41,6 @@ final class AccountBudgetIntegrationTest extends TestCase
         self::assertArrayHasKey('code', $payload);
     }
 
-    public function testAccountBudgetUpdateIsSkippedForSafety(): void
-    {
-        self::markTestSkipped('更新账户日预算属于写操作，默认不在集成烟雾测试中执行。');
-    }
-
     /**
      * @return array<string, array{0:string,1:callable(OceanEngineClient,int):object}>
      */
@@ -62,5 +57,10 @@ final class AccountBudgetIntegrationTest extends TestCase
                     ]),
             ],
         ];
+    }
+
+    public function testAccountBudgetUpdateIsSkippedForSafety(): void
+    {
+        self::markTestSkipped('更新账户日预算属于写操作，默认不在集成烟雾测试中执行。');
     }
 }

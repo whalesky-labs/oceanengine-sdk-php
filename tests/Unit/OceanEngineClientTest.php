@@ -248,9 +248,6 @@ final class OceanEngineClientTest extends TestCase
     }
 
     /**
-     * @param object $object
-     * @param string $propertyName
-     * @return mixed
      * @throws \ReflectionException
      */
     private function readPrivateProperty(object $object, string $propertyName): mixed

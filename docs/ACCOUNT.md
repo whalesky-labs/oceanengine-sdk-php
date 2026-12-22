@@ -62,6 +62,9 @@ $appTokenResult = $tokenClient->Account()->AccountRel->Oauth2AppAccessToken()
 | 获取星图账户信息          | AdQualification->StarInfo()                              | 巨量星图             |
 | [投放账户批量注销申请](https://open.oceanengine.com/labels/7/docs/1880454521265552) | AdQualification->AdvertiserDelete() | 巨量营销 |
 | [投放账户注销前置校验接口](https://open.oceanengine.com/labels/7/docs/1879573613339780) | AdQualification->AdvertiserDisableCheckGet() | 巨量营销 |
+| [查询账户注销申请的批次信息](https://open.oceanengine.com/labels/7/docs/1884883272266955) | AdQualification->AdvertiserCancelBatchList() | 巨量营销 |
+| [查询账户注销详情](https://open.oceanengine.com/labels/7/docs/1884883700565385) | AdQualification->AdvertiserCancelDetailList() | 巨量营销 |
+| [提交闲置账户恢复申请](https://open.oceanengine.com/labels/7/docs/1884884490834392) | AdQualification->AdvertiserBatchApplyRecoveryCreate() | 巨量营销 |
 | [获取投放资质](https://open.oceanengine.com/labels/37/docs/1848479321495563) | AdQualification->LocalDeliveryQualificationList() | 巨量本地推 |
 | [获取主体资质](https://open.oceanengine.com/labels/37/docs/1849311987038410) | AdQualification->LocalQualificationGet() | 巨量本地推 |
 

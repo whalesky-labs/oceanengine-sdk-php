@@ -50,7 +50,6 @@ class ChainProxy extends BaseModule
      * 动态访问子模块节点。
      *
      * @param string $name 子模块名称
-     * @return self
      * @throws OceanEngineException
      */
     public function __get(string $name): self
@@ -74,7 +73,6 @@ class ChainProxy extends BaseModule
      *
      * @param string $name 方法名
      * @param array<int, mixed> $arguments 方法参数
-     * @return mixed
      */
     public function __call(string $name, array $arguments): mixed
     {
@@ -141,7 +139,6 @@ class ChainProxy extends BaseModule
      * @param string $baseNamespace 基础命名空间
      * @param string $relativePath 相对路径
      * @param array<string, list<string>> $providers
-     * @return void
      */
     private function scanDirectory(string $baseDir, string $baseNamespace, string $relativePath, array &$providers): void
     {
@@ -175,7 +172,6 @@ class ChainProxy extends BaseModule
      * 将命名空间转换为 SDK Api 目录路径。
      *
      * @param string $namespace 命名空间
-     * @return string
      */
     private function namespaceToDir(string $namespace): string
     {
@@ -196,7 +192,6 @@ class ChainProxy extends BaseModule
      * 解析当前节点下的子目录请求类。
      *
      * @param string $classBaseName 类名（不含命名空间）
-     * @return null|string
      */
     private function resolveChildClass(string $classBaseName): ?string
     {

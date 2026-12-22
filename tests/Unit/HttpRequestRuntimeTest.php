@@ -12,8 +12,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
+use Core\Exception\InvalidParamException;
 use Core\Http\HttpRequest;
 use PHPUnit\Framework\TestCase;
+use Swoole\Coroutine;
 
 /**
  * @internal
@@ -155,7 +157,7 @@ final class HttpRequestRuntimeTest extends TestCase
             'video_file' => '@/tmp/definitely-not-found-video.mp4',
         ]));
 
-        $this->expectException(\Core\Exception\InvalidParamException::class);
+        $this->expectException(InvalidParamException::class);
         $this->expectExceptionMessage('client-check-error:Invalid Arguments: the file of "video_file" does not exist: /tmp/definitely-not-found-video.mp4');
 
         $buildFieldsMethod->invoke(null, [
@@ -225,12 +227,12 @@ final class HttpRequestRuntimeTest extends TestCase
             self::markTestSkipped('Only relevant for CLI runtime.');
         }
 
-        if (! class_exists(\Swoole\Coroutine::class)) {
+        if (! class_exists(Coroutine::class)) {
             self::assertSame('cli', HttpRequest::getRuntimeMode());
             return;
         }
 
-        if (\Swoole\Coroutine::getCid() > -1) {
+        if (Coroutine::getCid() > -1) {
             self::markTestSkipped('Current process is already inside a Swoole coroutine.');
         }
 

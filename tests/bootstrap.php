@@ -9,6 +9,8 @@ declare(strict_types=1);
  * @contact  westng
  * @license  https://github.com/westng/oceanengine-sdk-php/blob/main/LICENSE
  */
+use Core\Http\HttpRequest;
+
 error_reporting(E_ALL);
 
 require_once __DIR__ . '/../index.php';
@@ -24,7 +26,7 @@ fwrite(
         "[测试环境]\n- PHP版本: %s\n- SAPI类型: %s\n- SDK运行模式: %s\n- OCEANENGINE运行模式: %s\n",
         PHP_VERSION,
         PHP_SAPI,
-        \Core\Http\HttpRequest::getRuntimeMode(),
+        HttpRequest::getRuntimeMode(),
         $configuredRuntimeMode
     )
 );

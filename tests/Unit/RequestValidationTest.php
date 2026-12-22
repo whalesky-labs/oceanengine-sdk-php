@@ -12,9 +12,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
-use Api\Materials\ImageVideoMgmt\FileVideoAd;
 use Api\JuLiangAds\SiteBuilder\ThirdPartyPages\ToolsThirdSiteDelete;
+use Api\Materials\ImageVideoMgmt\FileVideoAd;
 use Core\Exception\InvalidParamException;
+use Core\Profile\RpcRequest;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -192,8 +193,7 @@ final class RequestValidationTest extends TestCase
         file_put_contents($tempFile, 'payload');
 
         try {
-            $request = new class() extends \Core\Profile\RpcRequest {
-            };
+            $request = new class extends RpcRequest {};
             $request->setParams([
                 'file' => new \CURLFile($tempFile, 'text/plain', 'payload.txt'),
             ]);

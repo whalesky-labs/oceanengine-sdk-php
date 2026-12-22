@@ -214,6 +214,7 @@
 | [更新标准项目](https://open.oceanengine.com/labels/7/docs/1865873315616282) | AdsSmart->SmartProjectManagement->StdProjectUpdate() | POST |
 | [更新项目自选素材状态](https://open.oceanengine.com/labels/7/docs/1869423189855306) | AdsSmart->SmartProjectManagement->ToolsProjectMaterialTypeUpdate() | POST |
 | [获取全域创编可用抖音号](https://open.oceanengine.com/labels/7/docs/1854930373174281) | AdsSmart->SmartProjectManagement->UniProjectAwemeAuthorizedGet() | GET |
+| [新建全域投放项目](https://open.oceanengine.com/labels/7/docs/1854206019149016) | AdsSmart->SmartProjectManagement->UniProjectCreate() | POST |
 | [编辑全域投放项目](https://open.oceanengine.com/labels/7/docs/1854910852321354) | AdsSmart->SmartProjectManagement->UniProjectUpdate() | POST |
 | [获取全域投放项目列表](https://open.oceanengine.com/labels/7/docs/1854926110406984) | AdsSmart->SmartProjectManagement->UniProjectListGet() | GET |
 

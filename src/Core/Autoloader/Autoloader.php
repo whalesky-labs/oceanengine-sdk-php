@@ -51,7 +51,6 @@ class Autoloader
      * 自动加载类.
      *
      * @param string $className 类全限定名
-     * @return void
      */
     public static function autoload(string $className): void
     {
@@ -95,8 +94,6 @@ class Autoloader
 
     /**
      * 加载当前目录下的所有子目录（用于补充命名空间映射）.
-     *
-     * @return void
      */
     public static function loadDirectories(): void
     {
@@ -118,7 +115,6 @@ class Autoloader
      * 添加新的自动加载路径.
      *
      * @param string $path 命名空间路径
-     * @return void
      */
     public static function addAutoloadPath(string $path): void
     {
@@ -135,7 +131,6 @@ class Autoloader
      * 判断类名是否属于当前 SDK 命名空间。
      *
      * @param string $className 类全限定名
-     * @return bool
      */
     private static function isProjectClass(string $className): bool
     {
@@ -153,7 +148,6 @@ class Autoloader
      * 将传入类名映射为 src 目录下的相对类路径。
      *
      * @param string $className 类全限定名
-     * @return null|string
      */
     private static function normalizeClassName(string $className): ?string
     {
@@ -174,7 +168,6 @@ class Autoloader
      * 解析 tests 命名空间对应的本地测试文件路径。
      *
      * @param string $className 类全限定名
-     * @return null|string
      */
     private static function resolveTestFile(string $className): ?string
     {

@@ -52,10 +52,16 @@ final class OfficialApiCoverageTest extends TestCase
 
     public static function contractProvider(): array
     {
-        $contracts = json_decode(file_get_contents(__DIR__ . '/../Fixtures/api-contracts-2026-12-07.json'), true, 512, JSON_THROW_ON_ERROR);
+        $fixtures = [
+            __DIR__ . '/../Fixtures/api-contracts-2026-12-07.json',
+            __DIR__ . '/../Fixtures/api-contracts-2026-12-22.json',
+        ];
         $cases = [];
-        foreach ($contracts as $contract) {
-            $cases[$contract['class']] = [$contract];
+        foreach ($fixtures as $fixture) {
+            $contracts = json_decode(file_get_contents($fixture), true, 512, JSON_THROW_ON_ERROR);
+            foreach ($contracts as $contract) {
+                $cases[$contract['class']] = [$contract];
+            }
         }
 
         return $cases;

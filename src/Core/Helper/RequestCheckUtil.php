@@ -21,7 +21,6 @@ class RequestCheckUtil
      *
      * @param mixed $value 待校验值
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkNotNull(mixed $value, string $fieldName): void
@@ -37,7 +36,6 @@ class RequestCheckUtil
      * @param string $value 参数值
      * @param int $maxLength 最大长度
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkMaxLength(string $value, int $maxLength, string $fieldName): void
@@ -53,7 +51,6 @@ class RequestCheckUtil
      * @param array<string>|string $value 参数值
      * @param int $maxSize 最大数量
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkMaxListSize(array|string $value, int $maxSize, string $fieldName): void
@@ -74,7 +71,6 @@ class RequestCheckUtil
      * @param array<string>|string $value 参数值
      * @param array<string> $allowed 允许值列表
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkAllowField(array|string $value, array $allowed, string $fieldName): void
@@ -99,7 +95,6 @@ class RequestCheckUtil
      * @param float|int $value 参数值
      * @param float|int $maxValue 最大值
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkMaxValue(float|int $value, float|int $maxValue, string $fieldName): void
@@ -121,7 +116,6 @@ class RequestCheckUtil
      * @param float|int $value 参数值
      * @param float|int $minValue 最小值
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkMinValue(float|int $value, float|int $minValue, string $fieldName): void
@@ -142,7 +136,6 @@ class RequestCheckUtil
      *
      * @param string $filePath 文件路径
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkFileExist(string $filePath, string $fieldName): void
@@ -198,7 +191,6 @@ class RequestCheckUtil
     }
 
     /**
-     * @param mixed $value
      * @throws InvalidParamException
      */
     public static function extractUploadFilePath(mixed $value, string $fieldName): string
@@ -228,7 +220,7 @@ class RequestCheckUtil
         }
 
         throw new InvalidParamException(
-            'client-check-error:Invalid Arguments: the file of "' . $fieldName . '" must be "@/path/to/file" or \\CURLFile.',
+            'client-check-error:Invalid Arguments: the file of "' . $fieldName . '" must be "@/path/to/file" or \CURLFile.',
             41
         );
     }
@@ -257,7 +249,6 @@ class RequestCheckUtil
      * 判断是否为空.
      *
      * @param mixed $value 待校验值
-     * @return bool
      */
     public static function checkEmpty(mixed $value): bool
     {
@@ -279,7 +270,6 @@ class RequestCheckUtil
      *
      * @param mixed $value 待校验值
      * @param string $fieldName 参数名
-     * @return void
      * @throws InvalidParamException
      */
     public static function checkNumeric(mixed $value, string $fieldName): void

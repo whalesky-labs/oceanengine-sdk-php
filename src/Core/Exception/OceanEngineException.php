@@ -40,8 +40,6 @@ class OceanEngineException extends \Exception
 
     /**
      * 获取错误码。
-     *
-     * @return int
      */
     public function getErrorCode(): int
     {
@@ -52,7 +50,6 @@ class OceanEngineException extends \Exception
      * 设置错误码。
      *
      * @param int $errorCode 错误码
-     * @return void
      */
     public function setErrorCode(int $errorCode): void
     {
@@ -62,8 +59,6 @@ class OceanEngineException extends \Exception
 
     /**
      * 获取错误消息。
-     *
-     * @return string
      */
     public function getErrorMessage(): string
     {
@@ -74,7 +69,6 @@ class OceanEngineException extends \Exception
      * 设置错误消息。
      *
      * @param string $errorMessage 错误消息
-     * @return void
      */
     public function setErrorMessage(string $errorMessage): void
     {
@@ -84,8 +78,6 @@ class OceanEngineException extends \Exception
 
     /**
      * 获取错误类型。
-     *
-     * @return string
      */
     public function getErrorType(): string
     {
@@ -96,7 +88,6 @@ class OceanEngineException extends \Exception
      * 设置错误类型。
      *
      * @param string $errorType 错误类型
-     * @return void
      */
     public function setErrorType(string $errorType): void
     {
