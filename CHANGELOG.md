@@ -4,6 +4,8 @@
 
 ## [未发布]
 
+## [4.2.0] - 2026-12-22
+
 ### 新增
 
 - 巨量营销账户管理新增 3 个接口，支持查询投放账户注销申请批次、查询注销详情和提交闲置账户恢复申请。
@@ -15,7 +17,7 @@
 
 ### 废弃
 
-- 千川将于 2027 年 1 月 4 日下线全域计划新建和编辑接口。SDK 保留并标记两组旧入口，迁移方式见[千川模块文档](docs/JULIANGQIANCHUAN.md#pcfullpromotion-千川-pc-全域推广)。
+- 千川将于 2027 年 1 月 4 日下线全域计划新建和编辑接口。SDK 保留并标记两组旧入口，迁移方式见[千川模块文档](https://github.com/whalesky-labs/oceanengine-sdk-php/blob/4.2.0/docs/JULIANGQIANCHUAN.md#pcfullpromotion-千川-pc-全域推广)。
 
 ### 测试
 
