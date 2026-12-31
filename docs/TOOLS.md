@@ -7,11 +7,13 @@
 
 自 2027 年 1 月 4 日起，全域计划的调控任务和直播一键控量计划仅支持暂停、结束、删除，停止支持创建及修改设置、预算和投放时长。详见[千川乘方升级公告](https://open.oceanengine.com/changelog/1876384474981383)。
 
+根据[千川 2026 年 12 月 31 日公告](https://open.oceanengine.com/changelog/1886075527798796)，`QianChuanAdControlTaskCreate()` 支持乘方放量投放和达人 ADV 场景。创建调控任务时，`smart_bid_type` 位于请求顶层，放量投放传 `SMART_BID_CONSERVATIVE`。[新建乘方计划](JULIANGQIANCHUAN.md#乘方放量投放与达人-adv)时则使用 `delivery_setting.smart_bid_type`。
+
 `QianChuanAdControlTaskList()` 按官方协议使用 GET，参数放入查询串。
 
 | 方法名称                       | 调用方法                                                            | 支持平台 |
 | ------------------------------ | ------------------------------------------------------------------- | -------- |
-| 创建调控任务                   | GlobalPlanningTool->QianChuanAdControlTaskCreate()                  | 巨量千川 |
+| [创建调控任务](https://open.oceanengine.com/labels/12/docs/1825827435645963) | GlobalPlanningTool->QianChuanAdControlTaskCreate() | 巨量千川 |
 | 获取调控任务列表               | GlobalPlanningTool->QianChuanAdControlTaskList()                    | 巨量千川 |
 | 修改任务调控状态               | GlobalPlanningTool->QianChuanAdControlTaskStatusUpdate()            | 巨量千川 |
 | 修改调控任务设置               | GlobalPlanningTool->QianChuanAdControlTaskUpdate()                  | 巨量千川 |

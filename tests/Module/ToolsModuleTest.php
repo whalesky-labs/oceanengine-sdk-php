@@ -38,6 +38,31 @@ final class ToolsModuleTest extends TestCase
         self::assertSame('GET', $request->getMethod());
     }
 
+    public function testQianChuanControlTaskSendsTopLevelBidType(): void
+    {
+        $handler = new MockHandler([new Response(200, [], '{"code":0,"message":"OK"}')]);
+        $client = new OceanEngineClient('fixture-token', httpHandler: $handler);
+        $params = [
+            'advertiser_id' => 123,
+            'ad_id' => 456,
+            'name' => '素材追投',
+            'scene' => 'MATERIAL_ADD_BUDGET',
+            'smart_bid_type' => 'SMART_BID_CONSERVATIVE',
+            'material_ids' => [101, 102],
+            'budget' => 50,
+            'duration' => 1.5,
+        ];
+        $client->Tools()->GlobalPlanningTool->QianChuanAdControlTaskCreate()->setParams($params)->send();
+
+        $sent = $handler->getLastRequest();
+        self::assertNotNull($sent);
+        self::assertSame('https://api.oceanengine.com/open_api/v1.0/qianchuan/uni_promotion/ad/control_task/create/', (string) $sent->getUri());
+        self::assertSame('POST', $sent->getMethod());
+        self::assertSame('application/json', $sent->getHeaderLine('Content-Type'));
+        self::assertSame('fixture-token', $sent->getHeaderLine('Access-Token'));
+        self::assertSame($params, json_decode((string) $sent->getBody(), true, 512, JSON_THROW_ON_ERROR));
+    }
+
     public function testMaterialRaiseUpdateRequestCanBeBuilt(): void
     {
         $client = new OceanEngineClient('token');

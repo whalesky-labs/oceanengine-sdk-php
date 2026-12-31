@@ -172,6 +172,37 @@
 
 已有全域计划可通过 `QianchuanAdOverallMarketingUpdate()` 升级为乘方计划。新建或编辑乘方计划时，直播投放使用 `QianchuanOverallLiveCreate()` 和 `QianchuanOverallLiveUpdate()`，商品投放使用 `QianchuanOverallVideoCreate()` 和 `QianchuanOverallVideoUpdate()`。
 
+### 乘方放量投放与达人 ADV
+
+根据[千川 2026 年 12 月 31 日公告](https://open.oceanengine.com/changelog/1886075527798796)，新建直播或商品计划时，在 `delivery_setting` 中设置出价方式和日预算。以下规则由平台校验，SDK 通过 `setParams()` 原样发送，不补默认值或删除字段。
+
+| 投放方式 | `smart_bid_type` | `budget`（元，最多两位小数） | `roi2_goal` |
+| --- | --- | --- | --- |
+| 控成本 | `SMART_BID_CUSTOM`（平台默认） | 300 至 999999999.99 | 必填 |
+| 放量 | `SMART_BID_CONSERVATIVE` | 30 至 20000 | 必须省略该字段 |
+
+新建乘方直播放量计划时，顶层 `aweme_id` 支持达人 ADV。以下示例只构造请求，`daily_delivery_time` 表示每日投放小时数，范围为 0.5 至 24，步长为 0.5。
+
+```php
+$request = $client->JuLiangQianChuan()->PCFullPromotion->QianchuanOverallLiveCreate()
+    ->setParams([
+        'advertiser_id' => $advertiserId,
+        'aweme_id' => $awemeId,
+        'delivery_setting' => [
+            'smart_bid_type' => 'SMART_BID_CONSERVATIVE',
+            'budget' => 100,
+            'daily_delivery_time' => 2.5,
+        ],
+    ]);
+```
+
+- 使用建议预算时，从 [`QianchuanUniAwemeSuggestBudget()`](https://open.oceanengine.com/labels/12/docs/1828257556490251) 返回的 `data.estimate_trans_cost_list` 中选取对应预算的记录。将 `min_estimate_convert` 和 `estimate_convert` 同名传入 `delivery_setting`，将 `estimate_roi` 和 `min_estimate_roi` 分别填入 `estimate_roi_goal` 和 `min_estimate_roi_goal`。
+- 商品放量计划支持达人 ADV，`multi_product_creative_list` 中各商品的 `aweme_uid` 必须相同。公告列出了 `daily_delivery_time`，但[商品新建文档](https://open.oceanengine.com/labels/12/docs/1872485038037385)尚未列出此字段，以上时长示例仅适用于直播放量。
+- [直播编辑](https://open.oceanengine.com/labels/12/docs/1872486209713225)和[商品编辑](https://open.oceanengine.com/labels/12/docs/1872485645689866)均为全量更新。编辑放量计划时，日预算下限为 30 元。商品编辑使用 `QianchuanOverallVideoUpdate()`，对应 `/overall_video/update/`。
+- [全域计划升级](https://open.oceanengine.com/labels/12/docs/1866761206705753)也支持放量和达人 ADV 场景，仍通过 `ad_id_list` 传入各计划的 `ad_id` 和 `roi2_goal`。创建调控任务见[全域计划调控工具](TOOLS.md#globalplanningtool-全域计划调控工具)。
+
+### 接口列表
+
 | 方法名称                            | 调用方法                                                     |
 | ----------------------------------- | ------------------------------------------------------------ |
 | 新建全域推广计划                    | PCFullPromotion->QianchuanUniAwemeAdCreate()                 |
